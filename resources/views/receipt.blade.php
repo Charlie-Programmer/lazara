@@ -6,7 +6,7 @@
     <title>Receipt #{{ $order->order_number }} - {{ config('app.name') }}</title>
     <style>
         * { box-sizing: border-box; }
-        body { font-family: 'Courier New', monospace; font-size: 13px; color: #111; background: #eee; margin: 0; padding: 24px; }
+        body { font-family: 'Courier New', monospace; font-size: 13px; color: #111; background: #F5EEE2; margin: 0; padding: 24px; }
         .receipt { width: 320px; max-width: 100%; margin: 0 auto; background: #fff; padding: 20px; }
         .center { text-align: center; }
         .brand { font-size: 20px; font-weight: bold; letter-spacing: 1px; }
@@ -34,7 +34,6 @@
 <div class="receipt">
     <div class="center">
         <div class="brand">LAZARA</div>
-        <div class="muted">POS &amp; Sales Management</div>
         <div class="muted">Official Receipt</div>
     </div>
 
@@ -76,7 +75,6 @@
 </div>
 
 <script>
-    // Open the print dialog automatically
     window.addEventListener('load', () => setTimeout(() => window.print(), 300));
 </script>
 </body>
