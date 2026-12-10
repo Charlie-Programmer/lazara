@@ -1,7 +1,5 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\ReceiptController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin;
@@ -10,13 +8,17 @@ use App\Http\Controllers\Customer;
 use App\Http\Controllers\DashboardRedirectController;
 
 
+Route::get('/', function () {
+    return redirect()->route('login');
+});
+
 Route::middleware('auth')
     ->get('/dashboard', DashboardRedirectController::class)
     ->name('dashboard');
 
 Route::middleware('auth')->get('receipts/{order}', [ReceiptController::class, 'show'])->name('receipt');
 
-// ---------- ADMIN ----------
+
 Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
@@ -27,28 +29,27 @@ Route::middleware(['auth', 'role:admin'])
 
         Route::resource('products', Admin\ProductController::class);
 
-        // INVENTORY
+
         Route::get('inventory', [Admin\InventoryController::class, 'index'])
             ->name('inventory');
 
         Route::post('inventory/stock-in', [Admin\InventoryController::class, 'stockIn'])
             ->name('inventory.stock-in');
 
-        // TRANSACTIONS
+  
         Route::get('transactions/export', [Admin\TransactionController::class, 'export'])
             ->name('transactions.export');
 
         Route::get('transactions', [Admin\TransactionController::class, 'index'])
             ->name('transactions');
 
-        // REPORTS
         Route::get('reports/export', [Admin\ReportController::class, 'export'])
             ->name('reports.export');
 
         Route::get('reports', [Admin\ReportController::class, 'index'])
             ->name('reports');
 
-        // STAFF
+  
         Route::resource('staff', Admin\StaffController::class)
             ->except(['show', 'destroy', 'create']);
 
@@ -59,7 +60,7 @@ Route::middleware(['auth', 'role:admin'])
     });
 
 
-//STAFF
+
 
 Route::middleware(['auth', 'role:staff,admin'])
     ->prefix('staff')
@@ -69,27 +70,26 @@ Route::middleware(['auth', 'role:staff,admin'])
         Route::get('/', [Staff\DashboardController::class, 'index'])
             ->name('dashboard');
 
-        // Orders
+    
         Route::get('orders', [Staff\OrderController::class, 'index'])
             ->name('orders');
 
         Route::patch('orders/{order}/status', [Staff\OrderController::class, 'updateStatus'])
             ->name('orders.status');
 
-        // Inventory
+  
         Route::get('inventory', [Staff\InventoryController::class, 'index'])
             ->name('inventory');
 
         Route::post('inventory/stock-in', [Staff\InventoryController::class, 'stockIn'])
             ->name('inventory.stock-in');
 
-        // Products
         Route::get('products', [Staff\ProductController::class, 'index'])
             ->name('products');
     });
 
 
-// ---------- CUSTOMER ----------
+
 Route::middleware(['auth', 'role:customer'])
     ->prefix('customer')
     ->name('customer.')

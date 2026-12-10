@@ -47,7 +47,7 @@
             </table>
         </div>
 
-        {{-- Add / Rename popup --}}
+        
         <div x-show="mode === 'add' || mode === 'rename'" x-cloak @click.self="mode = null" @keydown.escape.window="mode = null"
              class="fixed inset-0 z-50 grid place-items-center bg-black/40">
             <form method="POST" :action="action" class="bg-white rounded-xl p-6 w-96 shadow-xl">

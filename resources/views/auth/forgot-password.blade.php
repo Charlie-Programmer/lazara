@@ -1,12 +1,5 @@
 <x-auth-layout title="Forgot Password">
 
-    <div class="w-11 h-11 rounded-xl bg-brand-soft text-brand grid place-items-center mb-4">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M3 7l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/>
-        </svg>
-    </div>
-
     <h2 class="text-2xl font-bold">Forgot your password?</h2>
     <p class="text-sm text-gray-500 mt-1">
         Enter the email linked to your account and we'll send you a link to reset your password.

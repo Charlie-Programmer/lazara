@@ -32,14 +32,19 @@
         <div class="grid grid-cols-4 gap-5">
             @forelse ($products as $p)
                 <div class="bg-white rounded-xl border border-black/5 overflow-hidden flex flex-col">
-                    <div class="h-40 bg-brand-soft grid place-items-center text-4xl">
+
+                    {{-- Image: fixed box, picture can never spill out --}}
+                    <div class="relative h-40 w-full bg-white overflow-hidden shrink-0 grid place-items-center text-4xl">
                         @if ($p->image_path)
-                            <img src="{{ asset('storage/'.$p->image_path) }}" alt="{{ $p->name }}" class="w-full h-full object-cover">
+                            <img src="{{ asset('storage/'.$p->image_path) }}" alt="{{ $p->name }}"
+                                 class="absolute inset-0 w-full h-full object-contain p-2">
                         @else
                             📦
                         @endif
                     </div>
-                    <div class="p-4 flex flex-col flex-1">
+
+                    {{-- Info --}}
+                    <div class="relative bg-white p-4 flex flex-col flex-1">
                         <div class="text-xs text-gray-500">{{ $p->category->name ?? 'Uncategorized' }}</div>
                         <div class="font-semibold">{{ $p->name }}</div>
                         @if ($p->stock > 0 && $p->stock <= $p->reorder_level)
